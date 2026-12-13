@@ -1,5 +1,6 @@
 interface TileConfig {
     flag: string;
+    communityLookup?: boolean;
     languages: string[];
     position: string;
     catalog: Record<string, { installed: boolean; has_update: boolean }>;
@@ -238,13 +239,104 @@ export function installStoreTiles(config: TileConfig): void {
                 // fall back to attribute
             }
         }
+        if (location.pathname.startsWith("/cart/")) {
+            const src = tile.querySelector("img")?.getAttribute("src") || "";
+            const match = src.match(/^https:\/\/(?:shared|cdn|store)\.[a-z0-9.-]*steam(?:static|powered)\.com\/(?:store_item_assets\/steam\/)?apps\/(\d+)\//i);
+            if (match) return match[1];
+        }
         const dsId = tile.getAttribute("data-ds-appid")?.trim();
         if (dsId && /^\d+$/.test(dsId)) return dsId;
         return undefined;
     };
 
+    const bundleChecks = new Map<string, Promise<"official" | "community" | null>>();
+    const communityPending = new Map<string, (status: string | null) => void>();
+    const bundleInstance = Math.random().toString(36).slice(2);
+    let communitySequence = 0;
+    page.__localizationBundleResult = (token: string, status: string | null) => communityPending.get(token)?.(status);
+    const lookupCommunity = (name: string): Promise<string | null> => new Promise((resolve) => {
+        if (typeof page.__localizationBundleCommunity !== "function") { resolve(null); return; }
+        const token = `${bundleInstance}-${++communitySequence}`;
+        const timeout = setTimeout(() => { communityPending.delete(token); resolve(null); }, 30000);
+        communityPending.set(token, (status) => { clearTimeout(timeout); communityPending.delete(token); resolve(status); });
+        page.__localizationBundleCommunity(JSON.stringify({ token, name }));
+    });
+    const bundleCovers = new Map<HTMLImageElement, { id: string; target: HTMLElement; badge?: HTMLElement }>();
+    const bundleIdForImage = (img: HTMLImageElement): string | undefined => {
+        const pageId = location.pathname.match(/^\/bundle\/(\d+)(?:\/|$)/)?.[1];
+        if (pageId && img.matches("img.package_header")) return pageId;
+        try {
+            const url = new URL(img.currentSrc || img.getAttribute("src") || "", location.href);
+            if (!/(^|\.)steamstatic\.com$/i.test(url.hostname)) return undefined;
+            return url.pathname.match(/\/bundles\/(\d+)\//)?.[1];
+        } catch { return undefined; }
+    };
+    const bundleHasLanguage = async (id: string): Promise<"official" | "community" | null> => {
+        const response = await fetch(`/bundle/${id}/`, { credentials: "same-origin" });
+        if (!response.ok) throw new Error("Bundle unavailable");
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+        const raw = doc.querySelector("[data-ds-bundle-data]")?.getAttribute("data-ds-bundle-data");
+        const items = JSON.parse(raw || "null")?.m_rgItems;
+        if (!Array.isArray(items) || !items.length || items.length > 100 || items.some((item: any) => !Array.isArray(item.m_rgIncludedAppIDs) || !item.m_rgIncludedAppIDs.length)) throw new Error("Incomplete bundle");
+        const ids: string[] = Array.from(new Set<string>(items.flatMap((item: any) => item.m_rgIncludedAppIDs.map(String))));
+        if (!ids.length || ids.length > 100 || ids.some((app) => !/^\d+$/.test(app))) throw new Error("Invalid bundle");
+        let hasCommunity = false;
+        for (const app of ids) {
+            if (config.cached[app] === "OFFICIAL") continue;
+            const result = await fetch(`/api/appdetails?appids=${app}&l=en&filters=basic`);
+            if (!result.ok) throw new Error("Language unavailable");
+            const data = (await result.json())[app];
+            const supported = data?.data?.supported_languages;
+            if (!data?.success || typeof supported !== "string") throw new Error("Language unavailable");
+            const langs = supported.toLowerCase().replace(/<br\s*\/?\s*>/g, ",").replace(/<[^>]*>/g, "").split(",").map((value: string) => value.replace(/\*/g, "").trim());
+            if (config.languages.some((language) => langs.includes(language))) continue;
+            if (config.catalog[app] || config.cached[app] === "COMMUNITY") { hasCommunity = true; continue; }
+            if (config.communityLookup && typeof data.data.name === "string" && data.data.name.trim()) {
+                const community = await lookupCommunity(data.data.name.trim());
+                if (community === "OFFICIAL") continue;
+                if (community === "COMMUNITY") { hasCommunity = true; continue; }
+            }
+            return null;
+        }
+        return hasCommunity ? "community" : "official";
+    };
+    const scanBundles = () => {
+        if (!/^\/(?:cart|bundle)(?:\/|$)/.test(location.pathname)) return;
+        for (const [img, entry] of bundleCovers) {
+            if (!img.isConnected || bundleIdForImage(img) !== entry.id || img.parentElement !== entry.target) {
+                entry.badge?.remove();
+                bundleCovers.delete(img);
+            }
+        }
+        document.querySelectorAll<HTMLImageElement>('img.package_header, img[src*="/bundles/"]').forEach((img) => {
+            const id = bundleIdForImage(img);
+            const target = img.parentElement;
+            if (!id || !target || bundleCovers.has(img)) return;
+            const entry: { id: string; target: HTMLElement; badge?: HTMLElement } = { id, target };
+            bundleCovers.set(img, entry);
+            if (!bundleChecks.has(id)) bundleChecks.set(id, bundleHasLanguage(id).catch(() => { bundleChecks.delete(id); return null; }));
+            bundleChecks.get(id)!.then((supported) => {
+                if (disposed || !supported || !img.isConnected || bundleCovers.get(img) !== entry || bundleIdForImage(img) !== id) return;
+                ensureRelative(target);
+                const badge = document.createElement("span");
+                badge.className = badgeClass;
+                badge.textContent = config.flag;
+                badge.title = supported === "official" ? config.labels.official : config.labels.community;
+                badge.setAttribute("aria-label", badge.title);
+                const targetRect = target.getBoundingClientRect();
+                const rect = img.getBoundingClientRect();
+                const [vertical, horizontal] = (config.position || "bottom-right").split("-");
+                const y = vertical === "bottom" ? `bottom:${6 + Math.max(0, targetRect.bottom - rect.bottom)}px` : `top:${6 + Math.max(0, rect.top - targetRect.top)}px`;
+                const x = horizontal === "left" ? `left:${6 + Math.max(0, rect.left - targetRect.left)}px` : `right:${6 + Math.max(0, targetRect.right - rect.right)}px`;
+                badge.style.cssText = `position:absolute;${y};${x};z-index:10;pointer-events:none;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:bold;background:${supported === "official" ? "#28a745" : "#ffc107"};color:${supported === "official" ? "#fff" : "#000"}`;
+                target.appendChild(badge);
+                entry.badge = badge;
+            });
+        });
+    };
     const scan = () => {
         if (disposed) return;
+        scanBundles();
         for (const [tile, id] of attached) {
             if (!tile.isConnected || extractAppId(tile) !== id) {
                 attached.delete(tile);
@@ -253,7 +345,11 @@ export function installStoreTiles(config: TileConfig): void {
                 apply(tile, id);
             }
         }
-        document.querySelectorAll<HTMLElement>('a[href*="/app/"], a[data-ds-appid]').forEach((tile) => {
+        const candidates = Array.from(document.querySelectorAll<HTMLElement>('a[href*="/app/"], a[data-ds-appid], .bundle_package_item .tab_item[data-ds-appid]'));
+        if (location.pathname.startsWith('/cart/')) {
+            document.querySelectorAll<HTMLImageElement>('img[src*="/apps/"]').forEach((img) => { if (img.parentElement && !img.closest('a[href*="/app/"], a[data-ds-appid]')) candidates.push(img.parentElement); });
+        }
+        candidates.forEach((tile) => {
             if (attached.has(tile)) return;
             if (!getCoverImage(tile) && !tile.querySelector("[data-background-image2x-url]")) return;
             const appId = extractAppId(tile);
@@ -293,6 +389,17 @@ export function installStoreTiles(config: TileConfig): void {
         observer.disconnect();
         visible.disconnect();
         attached.forEach((_id, tile) => restore(tile));
+        bundleCovers.forEach(({ badge, target }) => {
+            badge?.remove();
+            if (target.dataset.localizationOriginalPosition !== undefined) {
+                target.style.position = target.dataset.localizationOriginalPosition;
+                delete target.dataset.localizationOriginalPosition;
+            }
+        });
+        bundleCovers.clear();
+        communityPending.forEach((resolve) => resolve(null));
+        communityPending.clear();
+        delete page.__localizationBundleResult;
         delete page.__localizationTilesCleanup;
     };
 }

@@ -55,6 +55,7 @@ A [**Decky Loader**](https://github.com/SteamDeckHomebrew/decky-loader) plugin f
 
 ### ✨ Features
 
+- **LBK setup**: If the launcher is missing, install it from the plugin settings. When a saved catalog is available, the translation dialog also offers installation. Open LBK once to sync its catalog.
 - **LBK achievement translations**: when Ukrainian and LBK integration are enabled, installed LBK achievement strings can be shown in Steam's library and notifications. The official LBK Bridge takes precedence when active. Install the achievement component in LBK Launcher first.
 
 - **🌐 29 Steam Languages + Full UI Translation**: automatically detects your Steam Deck UI language (or lets you pick any of 29 languages manually) and translates the entire plugin interface and badge statuses.
@@ -162,6 +163,7 @@ pytest -q
 
 ### ✨ Можливості
 
+- **Налаштування LBK**: якщо лаунчер відсутній, встановіть його в налаштуваннях плагіна. Якщо локальний каталог збережено, кнопка встановлення також доступна у вікні перекладу. Після встановлення відкрийте LBK для синхронізації каталогу.
 - **Переклад досягнень LBK**: коли вибрано українську мову та ввімкнено інтеграцію LBK, плагін може показувати встановлені тексти досягнень у бібліотеці та сповіщеннях Steam. Активний офіційний LBK Bridge має пріоритет. Спочатку встановіть компонент досягнень у LBK Launcher.
 
 - **🌐 29 мов Steam + повний переклад інтерфейсу**: автоматичне визначення мови Steam Deck або ручний вибір у налаштуваннях; інтерфейс плагіна та підписи статусів одразу перекладаються на вибрану мову.

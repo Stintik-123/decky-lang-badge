@@ -55,6 +55,7 @@ interface StoreLbkModalPayload {
 
 let latestStoreLbkPayload: StoreLbkModalPayload | null = null;
 const STORE_LBK_BINDING_NAME = "__ukrOpenLbkModal";
+const STORE_COMMUNITY_BINDING_NAME = "__localizationBundleCommunity";
 const STORE_LBK_CONSOLE_PREFIX = "__UKR_OPEN_LBK__:";
 
 function openStoreLbkModal(appId: string): void {
@@ -327,7 +328,7 @@ async function refreshStoreTiles(): Promise<void> {
     const languages = [...new Set([...names, "spanish", "portuguese", "portuguese - portugal", "russian"].filter(language.storeMatch))];
     const uiLang = resolveUiLanguage(settings.targetLanguage, language);
     const labels = { official: t("official", uiLang), community: t("community", uiLang), installed: t("lbk_installed", uiLang) };
-    const config = { flag: language.flag, languages, position: settings.thumbnailPosition || "top-right", catalog, cached: getCachedBadgeStatuses(language.code), labels };
+    const config = { communityLookup: language.hasUkrainianCommunity, flag: language.flag, languages, position: settings.thumbnailPosition || "top-right", catalog, cached: getCachedBadgeStatuses(language.code), labels };
     socket.send(JSON.stringify({
         id: messageId++, method: "Runtime.evaluate",
         params: { expression: `(${installStoreTiles.toString()})(${JSON.stringify(config)})` },
@@ -382,6 +383,7 @@ function attachStoreWebSocket(storeTab: Tab): void {
         ws.send(JSON.stringify({ id: messageId++, method: "Page.enable" }));
         ws.send(JSON.stringify({ id: messageId++, method: "Runtime.enable" }));
         ws.send(JSON.stringify({ id: messageId++, method: "Runtime.addBinding", params: { name: STORE_LBK_BINDING_NAME } }));
+        ws.send(JSON.stringify({ id: messageId++, method: "Runtime.addBinding", params: { name: STORE_COMMUNITY_BINDING_NAME } }));
 
         setTimeout(() => {
             if (ws !== storeWebSocket || !isStoreMounted || ws.readyState !== WebSocket.OPEN) return;
@@ -400,6 +402,22 @@ function attachStoreWebSocket(storeTab: Tab): void {
             const data = JSON.parse(event.data);
             if (data.method === "Runtime.bindingCalled" && data.params?.name === STORE_LBK_BINDING_NAME) {
                 openStoreLbkModal(String(data.params?.payload || ""));
+                return;
+            }
+            if (data.method === "Runtime.bindingCalled" && data.params?.name === STORE_COMMUNITY_BINDING_NAME) {
+                const request = JSON.parse(String(data.params?.payload || "{}"));
+                const token = typeof request.token === "string" && /^[a-z0-9-]{1,80}$/.test(request.token) ? request.token : null;
+                const name = typeof request.name === "string" && request.name.trim().length <= 200 ? request.name.trim() : "";
+                if (!token || !name) return;
+                const ws = storeWebSocket;
+                void searchKuli(name).then(result => {
+                    if (ws !== storeWebSocket || !isStoreMounted || ws?.readyState !== WebSocket.OPEN) return;
+                    const status = result?.status === "official" || result?.status === "OFFICIAL" ? "OFFICIAL" : result?.status === "community" || result?.status === "COMMUNITY" ? "COMMUNITY" : "NONE";
+                    ws.send(JSON.stringify({ id: messageId++, method: "Runtime.evaluate", params: { expression: `window.__localizationBundleResult?.(${JSON.stringify(token)},${JSON.stringify(status)})` } }));
+                }).catch(() => {
+                    if (ws !== storeWebSocket || !isStoreMounted || ws?.readyState !== WebSocket.OPEN) return;
+                    ws.send(JSON.stringify({ id: messageId++, method: "Runtime.evaluate", params: { expression: `window.__localizationBundleResult?.(${JSON.stringify(token)},null)` } }));
+                });
                 return;
             }
             if (data.method === "Runtime.consoleAPICalled") {

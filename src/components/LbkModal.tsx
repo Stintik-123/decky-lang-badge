@@ -1,5 +1,5 @@
 // decky-lang-badge/src/components/LbkModal.tsx
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import {
     DialogBody,
     DialogButton,
@@ -8,7 +8,8 @@ import {
     ModalRoot,
 } from "@decky/ui";
 import { FaCheckCircle, FaDownload, FaExternalLinkAlt, FaMicrophone, FaTrophy } from "react-icons/fa";
-import { LbkTranslation, openInLbk } from "../hooks/useLbkTranslations";
+import { call } from "@decky/api";
+import { LbkStatus, LbkTranslation, installLbkLauncher, openInLbk } from "../hooks/useLbkTranslations";
 import { t } from "../translations";
 import { openInSteamBrowser } from "../utils";
 
@@ -29,6 +30,32 @@ export const LbkModal: FC<LbkModalProps> = ({
     lang,
     closeModal,
 }) => {
+    const [launcherStatus, setLauncherStatus] = useState<LbkStatus | null>(null);
+    const [installing, setInstalling] = useState(false);
+    useEffect(() => {
+        let active = true;
+        call<[], LbkStatus>("get_lbk_status").then(status => {
+            if (active && status && typeof status.installed === "boolean") setLauncherStatus(status);
+        }).catch(() => {});
+        return () => { active = false; };
+    }, []);
+
+    const handleInstallLauncher = async () => {
+        setInstalling(true);
+        setFeedback(null);
+        const result = await installLbkLauncher();
+        setInstalling(false);
+        if (result.success) {
+            if (result.status) setLauncherStatus(result.status);
+            else {
+                try { setLauncherStatus(await call<[], LbkStatus>("get_lbk_status")); } catch { setLauncherStatus(null); }
+            }
+            setFeedback({ msg: t("lbk_install_launcher_success", lang), isError: false });
+        } else {
+            setFeedback({ msg: `${t("lbk_install_launcher_failed", lang)}${result.error ? `: ${result.error}` : ""}`, isError: true });
+        }
+    };
+
     const [launchingId, setLaunchingId] = useState<string | null>(null);
     const [feedback, setFeedback] = useState<{ msg: string; isError: boolean } | null>(null);
 
@@ -65,6 +92,15 @@ export const LbkModal: FC<LbkModalProps> = ({
                     <div style={{ fontSize: "13px", opacity: 0.85 }}>
                         {t("lbk_available_translations", lang)}
                     </div>
+
+                    {launcherStatus?.installed === false && (
+                        <div role="status" style={{ display: "flex", flexDirection: "column", gap: "8px", color: "#facc15" }}>
+                            <span>{t("lbk_launcher_missing", lang)}</span>
+                            <DialogButton disabled={installing} onClick={handleInstallLauncher}>
+                                {installing ? t("lbk_installing_launcher", lang) : t("lbk_install_launcher", lang)}
+                            </DialogButton>
+                        </div>
+                    )}
 
                     {translations.map((tr) => (
                         <div
@@ -130,7 +166,7 @@ export const LbkModal: FC<LbkModalProps> = ({
                             </div>
 
                             <DialogButton
-                                disabled={launchingId === tr.id}
+                                disabled={installing || launcherStatus?.installed === false || launchingId === tr.id}
                                 onClick={() => handleOpenInLbk(tr)}
                                 style={{
                                     display: "flex",

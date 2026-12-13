@@ -4,6 +4,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const openInLbkMock = vi.fn();
 
+vi.mock("@decky/api", () => ({ call: vi.fn().mockResolvedValue(null) }));
+
 vi.mock("@decky/ui", () => ({
   DialogButton: ({
     children,
@@ -40,6 +42,7 @@ vi.mock("../src/translations", () => ({
 
 vi.mock("../src/hooks/useLbkTranslations", () => ({
   openInLbk: (...args: any[]) => openInLbkMock(...args),
+  installLbkLauncher: vi.fn(),
 }));
 
 vi.mock("../src/utils", () => ({

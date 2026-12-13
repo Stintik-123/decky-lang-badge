@@ -224,3 +224,81 @@ describe("Store tiles", () => {
     expect(calBadge?.style.right).toBe("6px");
   });
 });
+
+describe("bundle and cart covers", () => {
+  afterEach(() => {
+    (window as any).__localizationTilesCleanup?.();
+    document.body.innerHTML = "";
+    history.replaceState({}, "", "/");
+    vi.unstubAllGlobals();
+  });
+
+  it("finds the bundle row and a cart cover with an app image", () => {
+    const observed: Element[] = [];
+    let show: (el: Element) => void = () => {};
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { show = el => callback([{ target: el, isIntersecting: true } as IntersectionObserverEntry], this as any); }
+      observe(el: Element) { observed.push(el); }
+      unobserve() {}
+      disconnect() {}
+    });
+    history.replaceState({}, "", "/cart/");
+    document.body.innerHTML = `<div class="bundle_package_item"><div class="tab_item" data-ds-appid="42"><a class="tab_item_overlay" href="https://store.steampowered.com/app/42/"><img src="blank.gif"></a><div class="tab_item_cap"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/42/capsule.jpg"></div></div></div><div id="cart-cover"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/43/capsule.jpg"></div>`;
+    installStoreTiles({ flag: "🇺🇦", languages: ["ukrainian"], position: "top-left", catalog: {}, cached: { "42": "OFFICIAL", "43": "OFFICIAL" }, labels: { official: "Official", community: "Community", installed: "Installed" } });
+    expect(observed).toContain(document.querySelector('.tab_item'));
+    expect(observed).toContain(document.getElementById('cart-cover'));
+    observed.forEach(show);
+    expect(document.querySelectorAll('.decky-localization-tile-badge')).toHaveLength(2);
+  });
+});
+
+describe("bundle cover aggregation", () => {
+  afterEach(() => {
+    (window as any).__localizationTilesCleanup?.();
+    document.body.innerHTML = "";
+    history.replaceState({}, "", "/");
+    vi.unstubAllGlobals();
+  });
+  it.each([true, false])("shows a flag only when every app is supported: %s", async (allSupported) => {
+    vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
+    history.replaceState({}, "", "/cart/");
+    document.body.innerHTML = '<div><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/bundles/99682/header.jpg"></div>';
+    const bundle = { m_rgItems: [{ m_rgIncludedAppIDs: [1] }, { m_rgIncludedAppIDs: [2] }] };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => url.startsWith("/bundle/")
+      ? { ok: true, text: async () => `<div data-ds-bundle-data='${JSON.stringify(bundle)}'></div>` }
+      : { ok: true, json: async () => { const id = new URL(url, location.href).searchParams.get("appids")!; return { [id]: { success: true, data: { supported_languages: id === "2" && !allSupported ? "English" : "Ukrainian" } } }; } }));
+    installStoreTiles({ flag: "🇺🇦", languages: ["ukrainian"], position: "top-left", catalog: {}, cached: {}, labels: { official: "Official", community: "Community", installed: "Installed" } });
+    await vi.waitFor(() => expect(vi.mocked(fetch)).toHaveBeenCalledTimes(3));
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(document.querySelectorAll('.decky-localization-tile-badge')).toHaveLength(allSupported ? 1 : 0);
+  });
+});
+
+describe("bundle community coverage", () => {
+  afterEach(() => {
+    (window as any).__localizationTilesCleanup?.();
+    delete (window as any).__localizationBundleCommunity;
+    document.body.innerHTML = "";
+    history.replaceState({}, "", "/");
+    vi.unstubAllGlobals();
+  });
+  it("uses LBK and the community lookup and only shows a badge when all games are covered", async () => {
+    vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
+    history.replaceState({}, "", "/cart/");
+    document.body.innerHTML = '<div><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/bundles/99682/header.jpg"></div>';
+    const bundle = { m_rgItems: [{ m_rgIncludedAppIDs: [1] }, { m_rgIncludedAppIDs: [2] }] };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => url.startsWith("/bundle/")
+      ? { ok: true, text: async () => `<div data-ds-bundle-data='${JSON.stringify(bundle)}'></div>` }
+      : { ok: true, json: async () => { const id = new URL(url, location.href).searchParams.get("appids")!; return { [id]: { success: true, data: { name: `Game ${id}`, supported_languages: "English" } } }; } }));
+    const community = vi.fn((value: string) => {
+      const request = JSON.parse(value);
+      queueMicrotask(() => (window as any).__localizationBundleResult(request.token, "COMMUNITY"));
+    });
+    (window as any).__localizationBundleCommunity = community;
+    installStoreTiles({ communityLookup: true, flag: "🇺🇦", languages: ["ukrainian"], position: "top-left", catalog: { "1": { installed: false, has_update: false } }, cached: {}, labels: { official: "Official", community: "Community", installed: "Installed" } });
+    await vi.waitFor(() => expect(document.querySelector('.decky-localization-tile-badge')).not.toBeNull());
+    const badge = document.querySelector('.decky-localization-tile-badge') as HTMLElement;
+    expect(badge.title).toBe("Community");
+    expect(community).toHaveBeenCalledOnce();
+  });
+});
