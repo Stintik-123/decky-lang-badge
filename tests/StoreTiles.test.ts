@@ -301,4 +301,29 @@ describe("bundle community coverage", () => {
     expect(badge.title).toBe("Community");
     expect(community).toHaveBeenCalledOnce();
   });
+
+  it("allows role=presentation app covers on Wishlist and skips bundle page_bg backgrounds", async () => {
+    let observer: { show: (el: Element) => void };
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { observer = { show: el => callback([{ target: el, isIntersecting: true } as IntersectionObserverEntry], this as any) }; }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    });
+    history.replaceState({}, "", "/bundle/99682/");
+    document.body.innerHTML = `
+      <a id="wish-tile" href="https://store.steampowered.com/app/2835570/">
+        <div id="wish-wrap"><img role="presentation" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2835570/header.jpg"></div>
+      </a>
+      <div class="game_page_background_ctn"><img class="gameColor" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/bundles/99682/hash/page_bg_raw.jpg"></div>
+    `;
+    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({}) }));
+    vi.stubGlobal("fetch", fetchMock);
+    installStoreTiles({ flag: "🇺🇦", languages: ["ukrainian"], position: "top-left", catalog: {}, cached: { "2835570": "OFFICIAL" }, labels: { official: "Official", community: "Community", installed: "Installed" } });
+    observer!.show(document.getElementById("wish-tile")!);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(document.querySelectorAll("#wish-wrap .decky-localization-tile-badge")).toHaveLength(1);
+    expect(document.querySelectorAll(".game_page_background_ctn .decky-localization-tile-badge")).toHaveLength(0);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });

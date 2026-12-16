@@ -634,19 +634,21 @@ export const Settings: FC = () => {
                         />
                     </PanelSectionRow>
 
-                    {isUkrainianTarget && (
+                    {isUkrainianTarget && (() => {
+                        const isLbkEnabled = settings.enableLbkIntegration !== false;
+                        return (
                         <>
                             <PanelSectionRow>
                                 <ToggleField
                                     label={t("lbk_integration", lang)}
                                     description={
-                                        lbkStatus
+                                        isLbkEnabled && lbkStatus
                                             ? lbkStatus.installed
                                                 ? `${t("lbk_status_found", lang)}${lbkStatus.launch_method ? ` (${lbkStatus.launch_method})` : ""}`
                                                 : t(lbkStatus.db_found ? "lbk_launcher_missing_data_saved" : "lbk_launcher_missing", lang)
                                             : undefined
                                     }
-                                    checked={settings.enableLbkIntegration !== false}
+                                    checked={isLbkEnabled}
                                     onChange={(enabled) => {
                                         setEnableLbkIntegration(enabled);
                                         if (enabled) {
@@ -657,7 +659,7 @@ export const Settings: FC = () => {
                                 />
                             </PanelSectionRow>
 
-                            {lbkStatus && !lbkStatus.installed && (
+                            {isLbkEnabled && lbkStatus && !lbkStatus.installed && (
                                 <PanelSectionRow>
                                     <ButtonItem
                                         layout="below"
@@ -669,7 +671,7 @@ export const Settings: FC = () => {
                                 </PanelSectionRow>
                             )}
 
-                            {lbkStatus && lbkStatus.installed && (
+                            {isLbkEnabled && lbkStatus && lbkStatus.installed && (
                                 <>
                                     <PanelSectionRow>
                                         <ButtonItem
@@ -701,7 +703,7 @@ export const Settings: FC = () => {
                                 </>
                             )}
 
-                            {lbkStatus && lbkStatus.flatpak_installed && (
+                            {isLbkEnabled && lbkStatus && lbkStatus.flatpak_installed && (
                                 <PanelSectionRow>
                                     <ButtonItem
                                         layout="below"
@@ -713,7 +715,7 @@ export const Settings: FC = () => {
                                 </PanelSectionRow>
                             )}
 
-                            {lbkInstallMsg && (
+                            {isLbkEnabled && lbkInstallMsg && (
                                 <PanelSectionRow>
                                     <div
                                         role="status"
@@ -731,7 +733,8 @@ export const Settings: FC = () => {
                                 </PanelSectionRow>
                             )}
                         </>
-                    )}
+                        );
+                    })()}
                     </PanelSection>
                 </div>
             )}

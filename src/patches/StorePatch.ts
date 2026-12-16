@@ -347,10 +347,9 @@ function updateAppIdFromUrl(url: string, forceReinject = false) {
     const appId = extractAppIdFromUrl(url);
     if (forceReinject || storeAppId$.value !== appId) {
         storeAppId$.next(appId);
+        removeBadgeFromStore();
         if (appId) {
             void injectBadgeIntoStore(appId);
-        } else {
-            removeBadgeFromStore();
         }
     }
 }

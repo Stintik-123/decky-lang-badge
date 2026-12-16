@@ -283,4 +283,50 @@ describe("Store debugger connection", () => {
     cleanup();
     SettingsContext.next(original);
   });
+
+  it("clears the old store badge immediately when navigating to another app", async () => {
+    vi.useFakeTimers();
+    let socket: any;
+    class FakeSocket {
+      static OPEN = 1;
+      readyState = 1;
+      onopen: ((event: any) => void) | null = null;
+      onclose = null;
+      onmessage = null;
+      send = vi.fn();
+      close = vi.fn();
+      constructor() { socket = this; }
+    }
+    vi.stubGlobal("WebSocket", FakeSocket);
+    let currentUrl = "https://store.steampowered.com/app/490110/";
+    mocks.fetchNoCors.mockImplementation(async (url: string) => {
+      if (url.includes("localhost:8080")) {
+        return { json: async () => [{ url: currentUrl, webSocketDebuggerUrl: "ws://store" }] };
+      }
+      return new Promise(() => {});
+    });
+    let openStore: (() => void) | undefined;
+    mocks.addPatch.mockImplementation((route: string, handler: () => void) => {
+      if (route === "/steamweb") openStore = handler;
+      return handler;
+    });
+    const original = SettingsContext.value;
+    SettingsContext.next({ ...original, targetLanguage: "en", showOnStore: true });
+    const cleanup = initStorePatch();
+    try {
+      openStore?.();
+      await vi.advanceTimersByTimeAsync(0);
+      socket.onopen({ target: socket });
+      await vi.advanceTimersByTimeAsync(300);
+      socket.send.mockClear();
+
+      currentUrl = "https://store.steampowered.com/app/367520/";
+      await vi.advanceTimersByTimeAsync(2000);
+      const sent = socket.send.mock.calls.map(([value]: [string]) => JSON.parse(value));
+      expect(sent.some((msg: any) => String(msg.params?.expression).includes("getElementById('ukr-store-badge')"))).toBe(true);
+    } finally {
+      cleanup();
+      SettingsContext.next(original);
+    }
+  });
 });

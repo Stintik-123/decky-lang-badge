@@ -26,10 +26,10 @@ export function installStoreTiles(config: TileConfig): void {
     let pausedUntil = 0;
 
     const isIgnoredImg = (img: HTMLImageElement): boolean => {
-        if (img.getAttribute("role") === "presentation") return true;
+        const src = img.getAttribute("src") || "";
+        if (img.getAttribute("role") === "presentation" && !/\/(?:apps|bundles)\/\d+\//i.test(src)) return true;
         if (img.classList?.contains("curator_capsule_avatar")) return true;
         if (img.closest?.(".avatar, .curator_capsule_link, .main_reason_topseller")) return true;
-        const src = img.getAttribute("src") || "";
         return /blank\.gif|rank_icon|\/avatars\//i.test(src);
     };
 
@@ -263,10 +263,15 @@ export function installStoreTiles(config: TileConfig): void {
     });
     const bundleCovers = new Map<HTMLImageElement, { id: string; target: HTMLElement; badge?: HTMLElement }>();
     const bundleIdForImage = (img: HTMLImageElement): string | undefined => {
+        const rawSrc = img.currentSrc || img.getAttribute("src") || "";
+        if (img.classList?.contains("gameColor") || img.classList?.contains("gameTexture") || img.closest?.(".game_page_background_ctn") || /\/page_bg_/i.test(rawSrc)) {
+            return undefined;
+        }
         const pageId = location.pathname.match(/^\/bundle\/(\d+)(?:\/|$)/)?.[1];
         if (pageId && img.matches("img.package_header")) return pageId;
+        if (pageId) return undefined;
         try {
-            const url = new URL(img.currentSrc || img.getAttribute("src") || "", location.href);
+            const url = new URL(rawSrc, location.href);
             if (!/(^|\.)steamstatic\.com$/i.test(url.hostname)) return undefined;
             return url.pathname.match(/\/bundles\/(\d+)\//)?.[1];
         } catch { return undefined; }
@@ -312,6 +317,7 @@ export function installStoreTiles(config: TileConfig): void {
             const id = bundleIdForImage(img);
             const target = img.parentElement;
             if (!id || !target || bundleCovers.has(img)) return;
+            if (getComputedStyle(target).display === "none" || getComputedStyle(img).display === "none") return;
             const entry: { id: string; target: HTMLElement; badge?: HTMLElement } = { id, target };
             bundleCovers.set(img, entry);
             if (!bundleChecks.has(id)) bundleChecks.set(id, bundleHasLanguage(id).catch(() => { bundleChecks.delete(id); return null; }));

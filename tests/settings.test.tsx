@@ -408,4 +408,19 @@ describe("Settings component", () => {
       expect(document.activeElement?.id).toBe("settings-tab-general");
     });
   });
+
+  it("hides LBK launcher status and action buttons when LBK integration is disabled", async () => {
+    const lbkMod = await import("../src/hooks/useLbkTranslations");
+    vi.mocked(lbkMod.getLbkStatus).mockResolvedValue({ installed: false });
+    useSettingsMock.mockReturnValue(makeSettingsState({ targetLanguage: "uk", enableLbkIntegration: false }));
+
+    const { rerender } = render(React.createElement(Settings));
+    await waitFor(() => expect(screen.getByText("toggle:lbk_integration:false")).toBeInTheDocument());
+    expect(screen.queryByText("lbk_install_launcher")).not.toBeInTheDocument();
+    expect(screen.queryByText("lbk_launcher_missing")).not.toBeInTheDocument();
+
+    useSettingsMock.mockReturnValue(makeSettingsState({ targetLanguage: "uk", enableLbkIntegration: true }));
+    rerender(React.createElement(Settings));
+    await waitFor(() => expect(screen.getByText("lbk_install_launcher")).toBeInTheDocument());
+  });
 });
