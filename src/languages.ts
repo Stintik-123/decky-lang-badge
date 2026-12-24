@@ -75,6 +75,19 @@ export const SUPPORTED_LANGUAGES: readonly LanguageConfig[] = [
         badgeLabels: { official: "Офіційна", none: "Відсутня" },
     },
     {
+        code: "ru",
+        steamBit: 8,
+        flag: "🇷🇺",
+        nativeName: "Русский",
+        englishName: "Russian",
+        communityLinks: [
+            { label: "Zone of Games", url: "https://www.zoneofgames.ru", kind: "portal" },
+            { label: "Steam Workshop (RU)", url: "https://steamcommunity.com/sharedfiles/browse/?searchtext=russian+translation", kind: "guide" },
+        ],
+        storeMatch: includesToken("russian"),
+        badgeLabels: { official: "Официальный", none: "Отсутствует" },
+    },
+    {
         code: "pl",
         steamBit: 12,
         flag: "🇵🇱",
@@ -426,17 +439,6 @@ const LANGUAGE_MAP: Record<string, LanguageConfig> = Object.fromEntries(
     SUPPORTED_LANGUAGES.map((l) => [l.code, l])
 );
 
-export const TROPHY_LANGUAGE: LanguageConfig = {
-    code: "ru",
-    steamBit: 8,
-    flag: "🇺🇦",
-    nativeName: "Трофейный",
-    englishName: "Trophy Language",
-    storeMatch: includesToken("russian"),
-    badgeLabels: { official: "Официальный", none: "Отсутствует" },
-};
-LANGUAGE_MAP.ru = TROPHY_LANGUAGE;
-
 const LATAM_REGIONS = new Set([
     "419", "mx", "ar", "co", "cl", "pe", "ve", "ec", "gt", "cu", "bo", "do",
     "hn", "py", "sv", "ni", "cr", "pa", "uy", "pr",
@@ -481,8 +483,8 @@ export function detectLanguageFromLocale(rawLocale?: string): LanguageConfig {
     }
 
     const base = locale.split("-")[0];
-    // For English or Russian/unsupported UI locales, default to Ukrainian in auto mode
-    if (base === "en" || base === "ru") {
+    // For English or unsupported UI locales, default to Ukrainian in auto mode
+    if (base === "en") {
         return LANGUAGE_MAP["uk"];
     }
 

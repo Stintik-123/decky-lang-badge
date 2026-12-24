@@ -448,7 +448,7 @@ export function resolveThumbnailBadge(
         };
     }
 
-    // 2. Official Steam support (instant local bitfield for any of 29 languages, cached OFFICIAL, or search cache)
+    // 2. Official Steam support (instant local bitfield for any of 30 languages, cached OFFICIAL, or search cache)
     const cachedStatus = getCachedBadgeStatus(appId, lang.code);
     if (
         cachedStatus === "OFFICIAL" ||

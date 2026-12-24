@@ -5,12 +5,6 @@ type TranslationDict = Record<string, string>;
 
 const translations: Record<string, TranslationDict> = {
   en: {
-    promo_trophy_help: "Unlock a special trophy language with a promo code.",
-    promo_contact: "Ask @yataktyni on X for a promo code",
-    promo_code: "Promo code",
-    promo_activate: "Activate",
-    promo_success: "Trophy language unlocked",
-    promo_failed: "Invalid code or service unavailable",
     plugin_description:
       "A Decky Loader plugin for Steam Deck that displays localization badges on game pages, library thumbnails, and Steam Store.",
     ukrainian: "Ukrainian",
@@ -105,12 +99,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Close",
   },
   uk: {
-    promo_trophy_help: "Відкрийте особливу трофейну мову за промокодом.",
-    promo_contact: "Напишіть @yataktyni у X, щоб отримати промокод",
-    promo_code: "Промокод",
-    promo_activate: "Активувати",
-    promo_success: "Трофейну мову розблоковано",
-    promo_failed: "Недійсний код або сервіс недоступний",
     plugin_description:
       "Плагін Decky Loader для Steam Deck, що показує бейдж локалізації на сторінках ігор, мініатюрах та в магазині Steam.",
     ukrainian: "Українська",
@@ -205,10 +193,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Закрити",
   },
   ru: {
-    promo_code: "Промокод",
-    promo_activate: "Активировать",
-    promo_success: "Трофейный язык разблокирован",
-    promo_failed: "Неверный код или сервис недоступен",
     plugin_description: "Плагин Decky Loader для Steam Deck, который показывает значки локализации на страницах игр, в библиотеке и магазине Steam.",
     ukrainian: "Украинский",
     settings_title: "Настройки значка локализации",
@@ -297,14 +281,8 @@ const translations: Record<string, TranslationDict> = {
     show_on_thumbnails: "Показывать на обложках в библиотеке",
     thumbnail_position: "Положение значка на обложке",
     close: "Закрыть",
-    promo_trophy_help: "Откройте особый трофейный язык с помощью промокода.",
-    promo_contact: "Напишите @yataktyni в X, чтобы получить промокод",
   },
   pl: {
-    promo_code: "Kod promocyjny",
-    promo_activate: "Aktywuj",
-    promo_success: "Odblokowano język trofealny",
-    promo_failed: "Nieprawidłowy kod lub usługa jest niedostępna",
     settings_title: "Ustawienia odznaki lokalizacji",
     target_language: "Język lokalizacji",
     target_language_auto: "🌐 Auto (język Steam)",
@@ -349,8 +327,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Zamknij",
     generic_disclaimer:
       "Autor: Yataktyni (GPL-3.0). Wszystkie znaki towarowe należą do ich właścicieli.",
-    promo_trophy_help: "Odblokuj specjalny język trofealny kodem promocyjnym.",
-    promo_contact: "Napisz do @yataktyni na X, aby otrzymać kod promocyjny",
     plugin_description: "Wtyczka Decky Loader dla Steam Decka, która wyświetla odznaki lokalizacji na stronach gier, miniaturach w bibliotece i w sklepie Steam.",
     ukrainian: "Ukraiński",
     donate: "Wesprzyj",
@@ -398,10 +374,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Aktualizacja",
   },
   cs: {
-    promo_code: "Propagační kód",
-    promo_activate: "Aktivovat",
-    promo_success: "Trofejní jazyk odemčen",
-    promo_failed: "Neplatný kód nebo nedostupná služba",
     settings_title: "Nastavení odznaku lokalizace",
     target_language: "Jazyk lokalizace",
     target_language_auto: "🌐 Auto (jazyk Steamu)",
@@ -446,8 +418,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Zavřít",
     generic_disclaimer:
       "Autor: Yataktyni (GPL-3.0). Všechny ochranné známky patří jejich vlastníkům.",
-    promo_trophy_help: "Odemkněte speciální trofejní jazyk pomocí propagačního kódu.",
-    promo_contact: "Požádejte @yataktyni na X o propagační kód",
     plugin_description: "Plugin Decky Loader pro Steam Deck, který zobrazuje odznaky lokalizace na stránkách her, miniaturách v knihovně a v obchodě Steam.",
     ukrainian: "Ukrajinština",
     donate: "Přispět",
@@ -495,10 +465,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Aktualizace",
   },
   tr: {
-    promo_code: "Promosyon kodu",
-    promo_activate: "Etkinleştir",
-    promo_success: "Ganimet dili açıldı",
-    promo_failed: "Kod geçersiz veya hizmet kullanılamıyor",
     settings_title: "Yerelleştirme Rozeti Ayarları",
     target_language: "Yerelleştirme Dili",
     target_language_auto: "🌐 Otomatik (Steam Dili)",
@@ -543,8 +509,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Kapat",
     generic_disclaimer:
       "Geliştirici: Yataktyni (GPL-3.0). Tüm ticari markalar ilgili sahiplerine aittir.",
-    promo_trophy_help: "Promosyon koduyla özel ganimet dilinin kilidini açın.",
-    promo_contact: "Promosyon kodu için X üzerinden @yataktyni hesabına yazın",
     plugin_description: "Steam Deck için oyun sayfalarında, kütüphane kapaklarında ve Steam Mağazasında yerelleştirme rozetleri gösteren Decky Loader eklentisi.",
     ukrainian: "Ukraynaca",
     donate: "Bağış Yap",
@@ -592,10 +556,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Güncelleme",
   },
   "pt-BR": {
-    promo_code: "Código promocional",
-    promo_activate: "Ativar",
-    promo_success: "Idioma troféu desbloqueado",
-    promo_failed: "Código inválido ou serviço indisponível",
     settings_title: "Configurações do Selo de Idioma",
     target_language: "Idioma da Localização",
     target_language_auto: "🌐 Automático (Idioma do Steam)",
@@ -640,8 +600,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Fechar",
     generic_disclaimer:
       "Criado por Yataktyni (GPL-3.0). Todas as marcas pertencem aos seus respectivos proprietários.",
-    promo_trophy_help: "Desbloqueie um idioma troféu especial com um código promocional.",
-    promo_contact: "Peça um código promocional para @yataktyni no X",
     plugin_description: "Um plugin do Decky Loader para Steam Deck que exibe selos de idioma nas páginas de jogos, capas da biblioteca e Loja Steam.",
     ukrainian: "Ucraniano",
     donate: "Doar",
@@ -689,10 +647,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Atualização",
   },
   pt: {
-    promo_code: "Código promocional",
-    promo_activate: "Ativar",
-    promo_success: "Idioma troféu desbloqueado",
-    promo_failed: "Código inválido ou serviço indisponível",
     settings_title: "Definições do Selo de Idioma",
     target_language: "Idioma da Localização",
     target_language_auto: "🌐 Automático (Idioma do Steam)",
@@ -737,8 +691,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Fechar",
     generic_disclaimer:
       "Criado por Yataktyni (GPL-3.0). Todas as marcas pertencem aos seus respetivos proprietários.",
-    promo_trophy_help: "Desbloqueie um idioma troféu especial com um código promocional.",
-    promo_contact: "Peça um código promocional a @yataktyni no X",
     plugin_description: "Um plugin Decky Loader para Steam Deck que mostra selos de idioma nas páginas de jogos, miniaturas da biblioteca e Loja Steam.",
     ukrainian: "Ucraniano",
     donate: "Doar",
@@ -786,10 +738,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Atualização",
   },
   es: {
-    promo_code: "Código promocional",
-    promo_activate: "Activar",
-    promo_success: "Idioma trofeo desbloqueado",
-    promo_failed: "Código no válido o servicio no disponible",
     settings_title: "Ajustes de Insignia de Idioma",
     target_language: "Idioma de Localización",
     target_language_auto: "🌐 Auto (Idioma de Steam)",
@@ -834,8 +782,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Cerrar",
     generic_disclaimer:
       "Creado por Yataktyni (GPL-3.0). Todas las marcas pertenecen a sus respectivos dueños.",
-    promo_trophy_help: "Desbloquea un idioma trofeo especial con un código promocional.",
-    promo_contact: "Pide un código promocional a @yataktyni en X",
     plugin_description: "Un complemento de Decky Loader para Steam Deck que muestra insignias de localización en páginas de juegos, portadas de biblioteca y Tienda Steam.",
     ukrainian: "Ucraniano",
     donate: "Donar",
@@ -927,12 +873,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Cerrar",
     generic_disclaimer:
       "Creado por Yataktyni (GPL-3.0). Todas las marcas pertenecen a sus respectivos dueños.",
-    promo_trophy_help: "Desbloquea un idioma trofeo especial con un código promocional.",
-    promo_contact: "Pide un código promocional a @yataktyni en X",
-    promo_code: "Código promocional",
-    promo_activate: "Activar",
-    promo_success: "Idioma trofeo desbloqueado",
-    promo_failed: "Código no válido o servicio no disponible",
     plugin_description: "Un complemento de Decky Loader para Steam Deck que muestra insignias de idioma en páginas de juegos, portadas de biblioteca y Tienda Steam.",
     ukrainian: "Ucraniano",
     donate: "Donar",
@@ -980,10 +920,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Actualización",
   },
   de: {
-    promo_code: "Aktionscode",
-    promo_activate: "Aktivieren",
-    promo_success: "Trophäensprache freigeschaltet",
-    promo_failed: "Ungültiger Code oder Dienst nicht verfügbar",
     settings_title: "Sprach-Badge Einstellungen",
     target_language: "Zielsprache",
     target_language_auto: "🌐 Auto (Steam-Sprache)",
@@ -1028,8 +964,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Schließen",
     generic_disclaimer:
       "Erstellt von Yataktyni (GPL-3.0). Alle Marken gehören ihren jeweiligen Eigentümern.",
-    promo_trophy_help: "Schalten Sie eine besondere Trophäensprache mit einem Aktionscode frei.",
-    promo_contact: "Fordern Sie einen Aktionscode bei @yataktyni auf X an",
     plugin_description: "Ein Decky-Loader-Plugin für das Steam Deck, das Sprach-Badges auf Spielseiten, Bibliotheks-Covern und im Steam Store anzeigt.",
     ukrainian: "Ukrainisch",
     donate: "Spenden",
@@ -1077,10 +1011,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Update",
   },
   fr: {
-    promo_code: "Code promotionnel",
-    promo_activate: "Activer",
-    promo_success: "Langue trophée débloquée",
-    promo_failed: "Code invalide ou service indisponible",
     settings_title: "Paramètres du badge de langue",
     target_language: "Langue de localisation",
     target_language_auto: "🌐 Auto (Langue Steam)",
@@ -1125,8 +1055,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Fermer",
     generic_disclaimer:
       "Créé par Yataktyni (GPL-3.0). Toutes les marques appartiennent à leurs propriétaires respectifs.",
-    promo_trophy_help: "Débloquez une langue trophée spéciale avec un code promotionnel.",
-    promo_contact: "Demandez un code à @yataktyni sur X",
     plugin_description: "Une extension Decky Loader pour Steam Deck qui affiche des badges de langue sur les pages de jeux, les jaquettes de bibliothèque et le magasin Steam.",
     ukrainian: "Ukrainien",
     donate: "Faire un don",
@@ -1174,10 +1102,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Mise à jour",
   },
   it: {
-    promo_code: "Codice promozionale",
-    promo_activate: "Attiva",
-    promo_success: "Lingua trofeo sbloccata",
-    promo_failed: "Codice non valido o servizio non disponibile",
     settings_title: "Impostazioni Badge Lingua",
     target_language: "Lingua di localizzazione",
     target_language_auto: "🌐 Auto (Lingua Steam)",
@@ -1222,8 +1146,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Chiudi",
     generic_disclaimer:
       "Creato da Yataktyni (GPL-3.0). Tutti i marchi appartengono ai rispettivi proprietari.",
-    promo_trophy_help: "Sblocca una lingua trofeo speciale con un codice promozionale.",
-    promo_contact: "Richiedi un codice a @yataktyni su X",
     plugin_description: "Un plugin Decky Loader per Steam Deck che mostra i badge delle lingue sulle pagine dei giochi, sulle copertine della libreria e nello Steam Store.",
     ukrainian: "Ucraino",
     donate: "Dona",
@@ -1271,10 +1193,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Aggiornamento",
   },
   ja: {
-    promo_code: "プロモーションコード",
-    promo_activate: "有効化",
-    promo_success: "トロフィー言語を解除しました",
-    promo_failed: "コードが無効か、サービスを利用できません",
     settings_title: "言語バッジ設定",
     target_language: "対象言語",
     target_language_auto: "🌐 自動 (Steam言語)",
@@ -1319,8 +1237,6 @@ const translations: Record<string, TranslationDict> = {
     close: "閉じる",
     generic_disclaimer:
       "作者: Yataktyni (GPL-3.0)。各商標はそれぞれの所有者に帰属します。",
-    promo_trophy_help: "プロモーションコードで特別なトロフィー言語を解除します。",
-    promo_contact: "X の @yataktyni までプロモーションコードをリクエストしてください",
     plugin_description: "ゲームページ、ライブラリカバー、Steam ストアにローカライズバッジを表示する Steam Deck 用 Decky Loader プラグイン。",
     ukrainian: "ウクライナ語",
     donate: "寄付",
@@ -1368,10 +1284,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "更新あり",
   },
   ko: {
-    promo_code: "프로모션 코드",
-    promo_activate: "활성화",
-    promo_success: "트로피 언어가 잠금 해제되었습니다",
-    promo_failed: "코드가 올바르지 않거나 서비스를 사용할 수 없습니다",
     settings_title: "언어 배지 설정",
     target_language: "대상 언어",
     target_language_auto: "🌐 자동 (Steam 언어)",
@@ -1416,8 +1328,6 @@ const translations: Record<string, TranslationDict> = {
     close: "닫기",
     generic_disclaimer:
       "제작: Yataktyni (GPL-3.0). 모든 상표는 해당 소유자의 자산입니다.",
-    promo_trophy_help: "프로모션 코드로 특별한 트로피 언어를 잠금 해제합니다.",
-    promo_contact: "X의 @yataktyni 에게 프로모션 코드를 요청하세요",
     plugin_description: "Steam Deck의 게임 페이지, 라이브러리 썸네일 및 Steam 상점에 현지화 배지를 표시하는 Decky Loader 플러그인입니다.",
     ukrainian: "우크라이나어",
     donate: "후원하기",
@@ -1465,10 +1375,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "업데이트",
   },
   "zh-CN": {
-    promo_code: "促销代码",
-    promo_activate: "激活",
-    promo_success: "已解锁战利品语言",
-    promo_failed: "代码无效或服务不可用",
     settings_title: "语言徽章设置",
     target_language: "目标语言",
     target_language_auto: "🌐 自动（Steam 语言）",
@@ -1513,8 +1419,6 @@ const translations: Record<string, TranslationDict> = {
     close: "关闭",
     generic_disclaimer:
       "作者：Yataktyni (GPL-3.0)。所有商标均归其各自所有者所有。",
-    promo_trophy_help: "使用促销代码解锁特别战利品语言。",
-    promo_contact: "在 X 上向 @yataktyni 索取促销代码",
     plugin_description: "用于 Steam Deck 的 Decky Loader 插件，可在游戏页面、库封面和 Steam 商店显示语言本地化徽章。",
     ukrainian: "乌克兰语",
     donate: "捐赠",
@@ -1562,10 +1466,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "有更新",
   },
   "zh-TW": {
-    promo_code: "促銷代碼",
-    promo_activate: "啟用",
-    promo_success: "已解鎖戰利品語言",
-    promo_failed: "代碼無效或服務無法使用",
     settings_title: "語言徽章設定",
     target_language: "目標語言",
     target_language_auto: "🌐 自動（Steam 語言）",
@@ -1610,8 +1510,6 @@ const translations: Record<string, TranslationDict> = {
     close: "關閉",
     generic_disclaimer:
       "作者：Yataktyni (GPL-3.0)。所有商標均歸其各自所有者所有。",
-    promo_trophy_help: "使用促銷代碼解鎖特別戰利品語言。",
-    promo_contact: "在 X 上向 @yataktyni 索取促銷代碼",
     plugin_description: "適用於 Steam Deck 的 Decky Loader 外掛程式，可在遊戲頁面、收藏庫封面與 Steam 商店顯示語言本地化徽章。",
     ukrainian: "烏克蘭語",
     donate: "贊助",
@@ -1659,10 +1557,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "有更新",
   },
   nl: {
-    promo_code: "Promotiecode",
-    promo_activate: "Activeren",
-    promo_success: "Trofeetaal ontgrendeld",
-    promo_failed: "Ongeldige code of dienst niet beschikbaar",
     settings_title: "Taalbadge-instellingen",
     target_language: "Doeltaal",
     target_language_auto: "🌐 Auto (Steam-taal)",
@@ -1707,8 +1601,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Sluiten",
     generic_disclaimer:
       "Gemaakt door Yataktyni (GPL-3.0). Alle handelsmerken behoren toe aan hun respectieve eigenaars.",
-    promo_trophy_help: "Ontgrendel een speciale trofeetaal met een promotiecode.",
-    promo_contact: "Vraag een promotiecode aan bij @yataktyni op X",
     plugin_description: "Een Decky Loader-plug-in voor Steam Deck die taalbadges toont op gamepagina's, bibliotheekcovers en in de Steam-winkel.",
     ukrainian: "Oekraïens",
     donate: "Doneren",
@@ -1756,10 +1648,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Update",
   },
   sv: {
-    promo_code: "Kampanjkod",
-    promo_activate: "Aktivera",
-    promo_success: "Troféspråk upplåst",
-    promo_failed: "Ogiltig kod eller tjänsten är inte tillgänglig",
     settings_title: "Inställningar för språkmärke",
     target_language: "Målspråk",
     target_language_auto: "🌐 Auto (Steam-språk)",
@@ -1804,8 +1692,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Stäng",
     generic_disclaimer:
       "Skapad av Yataktyni (GPL-3.0). Alla varumärken tillhör sina respektive ägare.",
-    promo_trophy_help: "Lås upp ett speciellt troféspråk med en kampanjkod.",
-    promo_contact: "Be om en kampanjkod från @yataktyni på X",
     plugin_description: "Ett Decky Loader-tillägg för Steam Deck som visar språkmärken på spelsidor, biblioteksomslag och i Steam-butiken.",
     ukrainian: "Ukrainska",
     donate: "Donera",
@@ -1853,10 +1739,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Uppdatering",
   },
   da: {
-    promo_code: "Kampagnekode",
-    promo_activate: "Aktivér",
-    promo_success: "Trofæsprog låst op",
-    promo_failed: "Ugyldig kode, eller tjenesten er utilgængelig",
     settings_title: "Indstillinger for sprogmærke",
     target_language: "Målsprog",
     target_language_auto: "🌐 Auto (Steam-sprog)",
@@ -1901,8 +1783,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Luk",
     generic_disclaimer:
       "Skabt af Yataktyni (GPL-3.0). Alle varemærker tilhører deres respektive ejere.",
-    promo_trophy_help: "Lås op for et særligt trofæsprog med en kampagnekode.",
-    promo_contact: "Anmod om en kampagnekode hos @yataktyni på X",
     plugin_description: "Et Decky Loader-plugin til Steam Deck, der viser sprogmærker på spilsider, biblioteksforsider og i Steam-butikken.",
     ukrainian: "Ukrainsk",
     donate: "Doner",
@@ -1950,10 +1830,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Opdatering",
   },
   fi: {
-    promo_code: "Kampanjakoodi",
-    promo_activate: "Aktivoi",
-    promo_success: "Palkintokieli avattu",
-    promo_failed: "Virheellinen koodi tai palvelu ei ole käytettävissä",
     settings_title: "Kielimerkin asetukset",
     target_language: "Kohdekieli",
     target_language_auto: "🌐 Automaattinen (Steam-kieli)",
@@ -1998,8 +1874,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Sulje",
     generic_disclaimer:
       "Tekijä: Yataktyni (GPL-3.0). Kaikki tavaramerkit kuuluvat omistajilleen.",
-    promo_trophy_help: "Avaa erityinen palkintokieli kampanjakoodilla.",
-    promo_contact: "Pyydä kampanjakoodi tililtä @yataktyni palvelussa X",
     plugin_description: "Decky Loader -liitännäinen Steam Deckille, joka näyttää kielimerkit pelisivuilla, kirjaston kansikuvissa ja Steam-kaupassa.",
     ukrainian: "Ukraina",
     donate: "Lahjoita",
@@ -2047,10 +1921,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Päivitys",
   },
   no: {
-    promo_code: "Kampanjekode",
-    promo_activate: "Aktiver",
-    promo_success: "Troféspråk låst opp",
-    promo_failed: "Ugyldig kode eller tjenesten er utilgjengelig",
     settings_title: "Innstillinger for språkmerke",
     target_language: "Målspråk",
     target_language_auto: "🌐 Auto (Steam-språk)",
@@ -2095,8 +1965,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Lukk",
     generic_disclaimer:
       "Laget av Yataktyni (GPL-3.0). Alle varemerker tilhører sine respektive eiere.",
-    promo_trophy_help: "Lås opp et spesielt troféspråk med en kampanjekode.",
-    promo_contact: "Be om en kampanjekode fra @yataktyni på X",
     plugin_description: "Et Decky Loader-tillegg for Steam Deck som viser språkmerker på spillsider, bibliotekomslag og i Steam-butikken.",
     ukrainian: "Ukrainsk",
     donate: "Doner",
@@ -2144,10 +2012,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Oppdatering",
   },
   hu: {
-    promo_code: "Promóciós kód",
-    promo_activate: "Aktiválás",
-    promo_success: "Trófeanyelv feloldva",
-    promo_failed: "Érvénytelen kód vagy a szolgáltatás nem érhető el",
     settings_title: "Nyelvi jelvény beállítások",
     target_language: "Fordítás nyelve",
     target_language_auto: "🌐 Automatikus (Steam nyelve)",
@@ -2192,8 +2056,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Bezárás",
     generic_disclaimer:
       "Készítette: Yataktyni (GPL-3.0). Minden védjegy a jogos tulajdonosát illeti.",
-    promo_trophy_help: "Oldj fel egy különleges trófeanyelvet promóciós kóddal.",
-    promo_contact: "Kérj promóciós kódot a(z) @yataktyni fióktól az X-en",
     plugin_description: "Decky Loader bővítmény Steam Deckre, amely nyelvi jelvényeket jelenít meg a játékok oldalán, a könyvtári borítókon és a Steam Áruházban.",
     ukrainian: "Ukrán",
     donate: "Támogatás",
@@ -2241,10 +2103,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Frissítés",
   },
   ro: {
-    promo_code: "Cod promoțional",
-    promo_activate: "Activează",
-    promo_success: "Limba trofeu a fost deblocată",
-    promo_failed: "Cod invalid sau serviciul nu este disponibil",
     settings_title: "Setări insignă localizare",
     target_language: "Limba localizării",
     target_language_auto: "🌐 Auto (Limba Steam)",
@@ -2289,8 +2147,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Închide",
     generic_disclaimer:
       "Creat de Yataktyni (GPL-3.0). Toate mărcile aparțin proprietarilor lor.",
-    promo_trophy_help: "Deblochează o limbă trofeu specială cu un cod promoțional.",
-    promo_contact: "Solicită un cod promoțional de la @yataktyni pe X",
     plugin_description: "Un plugin Decky Loader pentru Steam Deck care afișează insigne de localizare pe paginile jocurilor, pe coperțile din bibliotecă și în Steam Store.",
     ukrainian: "Ucraineană",
     donate: "Donează",
@@ -2338,10 +2194,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Actualizare",
   },
   bg: {
-    promo_code: "Промоционален код",
-    promo_activate: "Активирай",
-    promo_success: "Трофейният език е отключен",
-    promo_failed: "Невалиден код или услугата не е достъпна",
     settings_title: "Настройки на значката за език",
     target_language: "Език на локализация",
     target_language_auto: "🌐 Авто (език на Steam)",
@@ -2386,8 +2238,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Затвори",
     generic_disclaimer:
       "Автор: Yataktyni (GPL-3.0). Всички търговски марки принадлежат на собствениците им.",
-    promo_trophy_help: "Отключете специален трофеен език с промоционален код.",
-    promo_contact: "Поискайте промоционален код от @yataktyni в X",
     plugin_description: "Плъгин за Decky Loader на Steam Deck, който показва значки за локализация на страниците на игрите, кориците в библиотеката и в Steam Store.",
     ukrainian: "Украински",
     donate: "Дарение",
@@ -2435,10 +2285,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Актуализация",
   },
   el: {
-    promo_code: "Κωδικός προσφοράς",
-    promo_activate: "Ενεργοποίηση",
-    promo_success: "Η γλώσσα τροπαίου ξεκλειδώθηκε",
-    promo_failed: "Μη έγκυρος κωδικός ή μη διαθέσιμη υπηρεσία",
     settings_title: "Ρυθμίσεις σήματος γλώσσας",
     target_language: "Γλώσσα μετάφρασης",
     target_language_auto: "🌐 Αυτόματα (Γλώσσα Steam)",
@@ -2483,8 +2329,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Κλείσιμο",
     generic_disclaimer:
       "Δημιουργήθηκε από τον Yataktyni (GPL-3.0). Όλα τα εμπορικά σήματα ανήκουν στους κατόχους τους.",
-    promo_trophy_help: "Ξεκλειδώστε μια ειδική γλώσσα τροπαίου με κωδικό προσφοράς.",
-    promo_contact: "Ζητήστε κωδικό προσφοράς από το @yataktyni στο X",
     plugin_description: "Πρόσθετο Decky Loader για Steam Deck που εμφανίζει σήματα γλώσσας σε σελίδες παιχνιδιών, εξώφυλλα βιβλιοθήκης και στο Steam Store.",
     ukrainian: "Ουκρανικά",
     donate: "Δωρεά",
@@ -2532,10 +2376,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Ενημέρωση",
   },
   ar: {
-    promo_code: "رمز ترويجي",
-    promo_activate: "تفعيل",
-    promo_success: "تم فتح لغة الغنيمة",
-    promo_failed: "الرمز غير صالح أو الخدمة غير متاحة",
     settings_title: "إعدادات شارة اللغة",
     target_language: "لغة الترجمة",
     target_language_auto: "🌐 تلقائي (لغة Steam)",
@@ -2580,8 +2420,6 @@ const translations: Record<string, TranslationDict> = {
     close: "إغلاق",
     generic_disclaimer:
       "تطوير Yataktyni (GPL-3.0). جميع العلامات التجارية ملك لأصحابها.",
-    promo_trophy_help: "افتح لغة غنيمة خاصة باستخدام رمز ترويجي.",
-    promo_contact: "اطلب رمزًا ترويجيًا من @yataktyni على X",
     plugin_description: "إضافة Decky Loader لجهاز Steam Deck تعرض شارات الترجمة على صفحات الألعاب وأغلفة المكتبة ومتجر Steam.",
     ukrainian: "الأوكرانية",
     donate: "تبرع",
@@ -2629,10 +2467,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "تحديث",
   },
   th: {
-    promo_code: "รหัสโปรโมชั่น",
-    promo_activate: "เปิดใช้งาน",
-    promo_success: "ปลดล็อกภาษาถ้วยรางวัลแล้ว",
-    promo_failed: "รหัสไม่ถูกต้องหรือบริการไม่พร้อมใช้งาน",
     settings_title: "ตั้งค่าป้ายภาษา",
     target_language: "ภาษาที่ตรวจสอบ",
     target_language_auto: "🌐 อัตโนมัติ (ภาษา Steam)",
@@ -2677,8 +2511,6 @@ const translations: Record<string, TranslationDict> = {
     close: "ปิด",
     generic_disclaimer:
       "พัฒนาโดย Yataktyni (GPL-3.0) เครื่องหมายการค้าทั้งหมดเป็นทรัพย์สินของเจ้าของ",
-    promo_trophy_help: "ปลดล็อกภาษาถ้วยรางวัลพิเศษด้วยรหัสโปรโมชั่น",
-    promo_contact: "ขอรหัสโปรโมชั่นได้ที่ @yataktyni บน X",
     plugin_description: "ปลั๊กอิน Decky Loader สำหรับ Steam Deck ที่แสดงป้ายภาษาในหน้าเกม หน้าปกในคลัง และร้านค้า Steam",
     ukrainian: "ยูเครน",
     donate: "บริจาค",
@@ -2726,10 +2558,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "อัปเดต",
   },
   vi: {
-    promo_code: "Mã khuyến mãi",
-    promo_activate: "Kích hoạt",
-    promo_success: "Đã mở khóa ngôn ngữ chiến lợi phẩm",
-    promo_failed: "Mã không hợp lệ hoặc dịch vụ không khả dụng",
     settings_title: "Cài đặt huy hiệu ngôn ngữ",
     target_language: "Ngôn ngữ bản dịch",
     target_language_auto: "🌐 Tự động (Ngôn ngữ Steam)",
@@ -2774,8 +2602,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Đóng",
     generic_disclaimer:
       "Tác giả: Yataktyni (GPL-3.0). Mọi thương hiệu thuộc về chủ sở hữu tương ứng.",
-    promo_trophy_help: "Mở khóa ngôn ngữ chiến lợi phẩm đặc biệt bằng mã khuyến mãi.",
-    promo_contact: "Nhắn @yataktyni trên X để nhận mã khuyến mãi",
     plugin_description: "Plugin Decky Loader cho Steam Deck hiển thị huy hiệu bản địa hóa trên trang trò chơi, ảnh bìa thư viện và Steam Store.",
     ukrainian: "Tiếng Ukraina",
     donate: "Ủng hộ",
@@ -2823,10 +2649,6 @@ const translations: Record<string, TranslationDict> = {
     lbk_update_available: "Cập nhật",
   },
   id: {
-    promo_code: "Kode promosi",
-    promo_activate: "Aktifkan",
-    promo_success: "Bahasa trofi terbuka",
-    promo_failed: "Kode tidak valid atau layanan tidak tersedia",
     settings_title: "Pengaturan Lencana Bahasa",
     target_language: "Bahasa Lokalisasi",
     target_language_auto: "🌐 Otomatis (Bahasa Steam)",
@@ -2871,8 +2693,6 @@ const translations: Record<string, TranslationDict> = {
     close: "Tutup",
     generic_disclaimer:
       "Dibuat oleh Yataktyni (GPL-3.0). Semua merek dagang milik pemiliknya masing-masing.",
-    promo_trophy_help: "Buka bahasa trofi khusus dengan kode promosi.",
-    promo_contact: "Minta kode promosi dari @yataktyni di X",
     plugin_description: "Plugin Decky Loader untuk Steam Deck yang menampilkan lencana bahasa pada halaman gim, sampul pustaka, dan Steam Store.",
     ukrainian: "Ukraina",
     donate: "Donasi",

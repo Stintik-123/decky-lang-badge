@@ -1,13 +1,9 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { fetchNoCors } from "@decky/api";
-import { Navigation } from "@decky/ui";
 
 const useSettingsMock = vi.fn();
 const usePluginUpdateMock = vi.fn(() => ({ versionInfo: null, updateAvailable: false, refresh: vi.fn() }));
-
-vi.mock("@decky/api", () => ({ fetchNoCors: vi.fn() }));
 
 vi.mock("../src/hooks/useSettings", () => ({
   useSettings: () => useSettingsMock(),
@@ -204,32 +200,19 @@ describe("Settings component", () => {
     await waitFor(() => expect(uninstallLbkFlatpak).toHaveBeenCalled());
   });
 
-  it("unlocks the trophy language after a successful code activation", async () => {
+  it("offers Russian as a regular language option with no promo gate", async () => {
     useSettingsMock.mockReturnValue(makeSettingsState());
-    vi.mocked(fetchNoCors).mockResolvedValue({ ok: true, json: async () => ({ activated: true }) } as Response);
     render(React.createElement(Settings));
-    expect(screen.getByText("dropdown:target_language").getAttribute("data-options")).not.toContain("Трофейный");
-    fireEvent.click(screen.getByText(/tab_info/));
-    expect(screen.getByText("promo_trophy_help")).toBeInTheDocument();
-    expect(screen.getByText("promo_contact")).toBeInTheDocument();
-    fireEvent.click(screen.getByText("promo_contact"));
-    expect(Navigation.NavigateToExternalWeb).toHaveBeenCalledWith("https://x.com/yataktyni");
-    fireEvent.change(screen.getByLabelText("promo_code"), { target: { value: "abcdefghijklmnopqrstuvwxyzABCDEF" } });
-    fireEvent.click(screen.getByText("promo_activate"));
-    await waitFor(() => expect(localStorage.getItem("decky_trophy_unlocked")).toBe("1"));
-    expect(screen.getByRole("status")).toHaveTextContent("promo_success");
-    expect(screen.queryByLabelText("promo_code")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByText(/tab_general/));
-    expect(screen.getByText("dropdown:target_language").getAttribute("data-options")).toContain("🇺🇦 Трофейный");
-  });
+    const options = screen.getByText("dropdown:target_language").getAttribute("data-options") || "";
+    expect(options).toContain("🇷🇺 Русский");
+    expect(options).not.toContain("Трофейный");
+    expect(localStorage.getItem("decky_trophy_unlocked")).toBeNull();
 
-  it("shows activated status when reopening the Info tab", () => {
-    localStorage.setItem("decky_trophy_unlocked", "1");
-    useSettingsMock.mockReturnValue(makeSettingsState());
-    render(React.createElement(Settings));
     fireEvent.click(screen.getByText(/tab_info/));
-    expect(screen.getByRole("status")).toHaveTextContent("promo_success");
     expect(screen.queryByLabelText("promo_code")).not.toBeInTheDocument();
+    expect(screen.queryByText("promo_trophy_help")).not.toBeInTheDocument();
+    expect(screen.queryByText("promo_activate")).not.toBeInTheDocument();
+    expect(screen.getByText("links-en")).toBeInTheDocument();
   });
 
   it("shows spinner while loading", () => {
@@ -346,7 +329,7 @@ describe("Settings component", () => {
     expect(screen.getByText("links-en")).toBeInTheDocument();
   });
 
-  it("switches tabs on '[' and ']' outside inputs, but ignores typing inside promo input", () => {
+  it("switches tabs on '[' and ']' keys outside inputs", () => {
     useSettingsMock.mockReturnValue(makeSettingsState());
     render(React.createElement(Settings));
 
@@ -355,10 +338,6 @@ describe("Settings component", () => {
     expect(screen.getByText("dropdown:badge_position")).toBeInTheDocument();
 
     fireEvent.keyDown(screen.getByRole("tabpanel"), { key: "]" });
-    expect(screen.getByText("links-en")).toBeInTheDocument();
-
-    const promoInput = screen.getByLabelText("promo_code");
-    fireEvent.keyDown(promoInput, { key: "[" });
     expect(screen.getByText("links-en")).toBeInTheDocument();
 
     fireEvent.keyDown(screen.getByRole("tabpanel"), { key: "[" });

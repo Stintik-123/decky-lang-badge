@@ -12,7 +12,7 @@
       "ukrainian",
       "steam-deck"
     ],
-    "description": "Displays localization badges on game pages, library thumbnails, and Steam Store for 29 Steam languages (with Kuli.com.ua & LBK Launcher integration for Ukrainian).",
+    "description": "Displays localization badges on game pages, library thumbnails, and Steam Store for 30 Steam languages (with Kuli.com.ua & LBK Launcher integration for Ukrainian).",
     "image": "https://raw.githubusercontent.com/yataktyni/decky-lang-badge/main/docs/media/preview.png"
   }
 }

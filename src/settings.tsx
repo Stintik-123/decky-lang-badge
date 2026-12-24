@@ -12,15 +12,13 @@ import {
     DropdownItem,
     SliderField,
     ToggleField,
-    TextField,
     Navigation,
 } from "@decky/ui";
 import { t, resolveUiLanguage } from "./translations";
 import { useSettings, ThumbnailPosition } from "./hooks/useSettings";
 import { usePluginUpdate } from "./hooks/usePluginUpdate";
 import { clearBadgeStatusCache } from "./hooks/useBadgeStatus";
-import { SUPPORTED_LANGUAGES, TROPHY_LANGUAGE, TargetLanguageSetting, resolveTargetLanguage } from "./languages";
-import { isTrophyUnlocked, redeemPromo } from "./promo";
+import { SUPPORTED_LANGUAGES, TargetLanguageSetting, resolveTargetLanguage } from "./languages";
 import {
     getCachedLbkStatus,
     getLbkStatus,
@@ -87,10 +85,6 @@ export const Settings: FC = () => {
         info: null,
     });
     const [activeTab, setActiveTab] = useState<SettingsTab>("general");
-    const [trophyUnlocked, setTrophyUnlocked] = useState(isTrophyUnlocked);
-    const [promoCode, setPromoCode] = useState("");
-    const [promoMessage, setPromoMessage] = useState("");
-    const [promoLoading, setPromoLoading] = useState(false);
     const [offsets, setOffsets] = useState(() => ({
         x: settings.offsetX,
         y: settings.offsetY,
@@ -324,7 +318,7 @@ export const Settings: FC = () => {
 
     const languageOptions: { data: number; label: string; value: TargetLanguageSetting }[] = [
         { data: 0, label: t("target_language_auto", lang), value: "auto" },
-        ...[...SUPPORTED_LANGUAGES, ...(trophyUnlocked ? [TROPHY_LANGUAGE] : [])].map((l, idx) => ({
+        ...SUPPORTED_LANGUAGES.map((l, idx) => ({
             data: idx + 1,
             label: `${l.flag} ${l.nativeName}`,
             value: l.code as TargetLanguageSetting,
@@ -820,23 +814,6 @@ export const Settings: FC = () => {
             {/* Tab 3: Info, Guides, Credits & Version */}
             {activeTab === "info" && (
                 <div role="tabpanel" id="settings-tabpanel-info" aria-labelledby="settings-tab-info">
-                    <PanelSection title={t("promo_code", lang)}>
-                        {trophyUnlocked ? <PanelSectionRow><span role="status">✓ {t("promo_success", lang)}</span></PanelSectionRow> : <>
-                        <PanelSectionRow><div>{t("promo_trophy_help", lang)}</div></PanelSectionRow>
-                        <PanelSectionRow><ButtonItem layout="below" bottomSeparator="none" onClick={() => openUrl("https://x.com/yataktyni")}>{t("promo_contact", lang)}</ButtonItem></PanelSectionRow>
-                        <PanelSectionRow><TextField label={t("promo_code", lang)} value={promoCode} onChange={(event) => setPromoCode(event.target.value)} /></PanelSectionRow>
-                        <PanelSectionRow><ButtonItem layout="below" bottomSeparator="none" disabled={promoLoading || !promoCode.trim()} onClick={async () => {
-                            setPromoLoading(true);
-                            try {
-                                const success = await redeemPromo(promoCode);
-                                setPromoMessage(t(success ? "promo_success" : "promo_failed", lang));
-                                if (success) { setTrophyUnlocked(true); setPromoCode(""); }
-                            } catch { setPromoMessage(t("promo_failed", lang)); }
-                            finally { setPromoLoading(false); }
-                        }}>{t("promo_activate", lang)}</ButtonItem></PanelSectionRow>
-                        {promoMessage && <PanelSectionRow><span role="status" aria-live="polite">{promoMessage}</span></PanelSectionRow>}
-                        </>}
-                    </PanelSection>
                     <LinksSection lang={lang} openUrl={openUrl} targetLang={resolvedTargetLang} />
                 </div>
             )}

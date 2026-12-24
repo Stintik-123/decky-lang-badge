@@ -27,7 +27,7 @@ describe("Store debugger connection", () => {
     vi.clearAllMocks();
   });
 
-  it("includes Russian when building trophy-language store tile matching", async () => {
+  it("includes Russian when building Russian store tile matching", async () => {
     vi.useFakeTimers();
     let socket: any;
     class FakeSocket {

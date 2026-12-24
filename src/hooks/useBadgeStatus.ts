@@ -173,7 +173,7 @@ export function useBadgeStatus(
                     log.info(`Non-Steam game detected: ${currentAppName} (${appId})`);
                 }
 
-                // 1. Steam Store Metadata Check (works for all 29 supported Steam languages)
+                // 1. Steam Store Metadata Check (works for all 30 supported Steam languages)
                 if (isSteamId) {
                     try {
                         const steamResp = await fetchWithTimeout(

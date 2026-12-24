@@ -8,9 +8,14 @@ import {
 } from "../src/languages";
 
 describe("languages registry", () => {
-  it("excludes Russian and includes 29 supported Steam languages", () => {
-    expect(SUPPORTED_LANGUAGES.length).toBe(29);
-    expect(SUPPORTED_LANGUAGES.some((l) => (l.code as string) === "ru")).toBe(false);
+  it("includes Russian and 30 supported Steam languages", () => {
+    expect(SUPPORTED_LANGUAGES.length).toBe(30);
+    const ru = SUPPORTED_LANGUAGES.find((l) => (l.code as string) === "ru");
+    expect(ru).toBeTruthy();
+    expect(ru!.steamBit).toBe(8);
+    expect(ru!.flag).toBe("🇷🇺");
+    expect(ru!.nativeName).toBe("Русский");
+    expect(ru!.englishName).toBe("Russian");
   });
 
   it("auto-detects locale from Steam UI and falls back to Ukrainian for English/unsupported", () => {
@@ -24,8 +29,9 @@ describe("languages registry", () => {
     expect(detectLanguageFromLocale("es-ES").code).toBe("es");
     expect(detectLanguageFromLocale("zh-TW").code).toBe("zh-TW");
     expect(detectLanguageFromLocale("zh-CN").code).toBe("zh-CN");
+    expect(detectLanguageFromLocale("ru-RU").code).toBe("ru");
+    expect(detectLanguageFromLocale("ru").code).toBe("ru");
     expect(detectLanguageFromLocale("en-US").code).toBe("uk");
-    expect(detectLanguageFromLocale("ru-RU").code).toBe("uk");
   });
 
   it("respects explicit targetLanguage override", () => {
@@ -39,7 +45,8 @@ describe("languages registry", () => {
     expect(en.code).toBe("en");
     expect(en.flag).toBe("🇬🇧");
     expect(resolveTargetLanguage("ru").steamBit).toBe(8);
-    expect(resolveTargetLanguage("ru").flag).toBe("🇺🇦");
+    expect(resolveTargetLanguage("ru").flag).toBe("🇷🇺");
+    expect(resolveTargetLanguage("ru").nativeName).toBe("Русский");
   });
 
   it("matches Steam Store supported_languages accurately including regional variants", () => {
@@ -47,6 +54,7 @@ describe("languages registry", () => {
     const pt = resolveTargetLanguage("pt");
     const esLatam = resolveTargetLanguage("es-419");
     const es = resolveTargetLanguage("es");
+    const ru = resolveTargetLanguage("ru");
 
     expect(isOfficialLanguageInStoreText("English, Portuguese - Brazil", ptBr)).toBe(true);
     expect(isOfficialLanguageInStoreText("English, Portuguese - Brazil", pt)).toBe(false);
@@ -54,6 +62,8 @@ describe("languages registry", () => {
     expect(isOfficialLanguageInStoreText("English, Spanish - Latin America", esLatam)).toBe(true);
     expect(isOfficialLanguageInStoreText("English, Spanish - Latin America", es)).toBe(false);
     expect(isOfficialLanguageInStoreText("English, Spanish - Spain", es)).toBe(true);
+    expect(isOfficialLanguageInStoreText("English, Russian", ru)).toBe(true);
+    expect(isOfficialLanguageInStoreText("English, Polish", ru)).toBe(false);
   });
 
   it("checks Steam ELanguage bitfield_supported_languages across languages", () => {
